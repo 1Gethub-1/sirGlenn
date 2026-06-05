@@ -1,0 +1,55 @@
+@model BusTicketing.Controllers.AdminDashboardViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-panel">
+    <div class="form-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="section-heading">Admin Dashboard</h2>
+                <div>
+                    <a class="btn btn-outline-secondary" asp-controller="Admin" asp-action="ExportSalesCsv">Export Sales CSV</a>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="hero-panel">
+                        <h5>Total Tickets</h5>
+                        <div class="display-6">@Model.TotalTickets</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="hero-panel">
+                        <h5>Total Sales</h5>
+                        <div class="display-6">PHP @Model.TotalSales</div>
+                    </div>
+                </div>
+            </div>
+
+            <h4>Top Routes (by tickets)</h4>
+            <table class="table table-striped table-dark">
+                <thead>
+                    <tr>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Tickets</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.TopRoutes)
+                    {
+                        <tr>
+                            <td>@r.From</td>
+                            <td>@r.To</td>
+                            <td>@r.Tickets</td>
+                            <td>PHP @r.Revenue</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
